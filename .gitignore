@@ -1,0 +1,48 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local environment/secrets
+.env
+.env.*
+*.env
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Joy-Con local data and generated datasets
+data/raw/*.csv
+data/processed/*.csv
+session_*.csv
+*.log
+
+# Trained model artifacts
+models/*.pkl
+models/*.joblib
+models/*.keras
+models/*.h5
+models/*_metadata.json
+
+# ML/TensorFlow artifacts
+logs/
+runs/
+tensorboard/
+checkpoints/
+*.ckpt
+
+# Notebook checkpoints
+.ipynb_checkpoints/

@@ -1,0 +1,7 @@
+joycon-python
+hidapi
+pyglm
+numpy
+pandas
+scikit-learn
+joblib
