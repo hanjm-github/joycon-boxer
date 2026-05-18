@@ -13,6 +13,7 @@ joycon-boxer/
 │  ├─ data_collector.py
 │  ├─ preprocess.py
 │  ├─ train_model.py
+│  ├─ evaluate_raw.py
 │  └─ realtime_classifier.py
 ├─ data/
 │  ├─ raw/
@@ -145,7 +146,39 @@ models/cnn_model_metadata.json
 
 CNN은 raw CSV를 `(samples, timesteps, channels)` 텐서로 변환해 학습합니다. 기본 채널은 `acc_x,acc_y,acc_z,gyro_x,gyro_y,gyro_z`입니다.
 
-## 7. 실시간 분류
+## 7. Raw train/test 평가
+
+실시간 분류 전에 raw CSV를 직접 train/test로 나눠서 모델 성능을 확인할 수 있습니다. 이 모드는 raw 데이터를 읽고, 유효한 동작 샘플 단위로 train/test를 나눈 뒤, train 입력으로 모델을 학습하고 test 입력으로 평가합니다.
+
+### RandomForest raw 평가
+
+```powershell
+.\.venv\Scripts\python.exe src\evaluate_raw.py --model-type randomforest --raw-input data/raw --verbose
+```
+
+### SVM raw 평가
+
+```powershell
+.\.venv\Scripts\python.exe src\evaluate_raw.py --model-type svm --raw-input data/raw
+```
+
+### 1D CNN raw 평가
+
+TensorFlow 설치 환경에서 실행합니다.
+
+```powershell
+.\.venv\Scripts\python.exe src\evaluate_raw.py --model-type cnn --raw-input data/raw --timesteps 60 --epochs 5
+```
+
+평가 결과는 accuracy, classification report, confusion matrix로 출력됩니다. metrics JSON과 train/test raw CSV를 저장하려면:
+
+```powershell
+.\.venv\Scripts\python.exe src\evaluate_raw.py --model-type randomforest --raw-input data/raw --metrics-out data/processed/raw_eval_randomforest.json --train-raw-out data/processed/raw_train.csv --test-raw-out data/processed/raw_test.csv
+```
+
+분할은 가능하면 session 단위로 나누고, test 쪽에 모든 label이 포함되지 않으면 stratified random split으로 fallback합니다.
+
+## 8. 실시간 분류
 
 RandomForest 모델:
 
@@ -179,7 +212,7 @@ CNN 모델:
 
 실시간 분류기는 최근 window를 모델 입력으로 변환하고, threshold 이상인 예측만 인정합니다. `idle`은 카운트하지 않습니다.
 
-## 8. 문제 해결
+## 9. 문제 해결
 
 `joycon-python is not installed`가 나오면:
 
